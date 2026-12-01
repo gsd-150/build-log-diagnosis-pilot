@@ -1,0 +1,16 @@
+{
+  "schema": "p1_v1_2_self_contained_freeze_v1",
+  "date": "2026-12-02",
+  "description": "Self-contained SHA-256 freeze lock for P1 v1.2 retrospective full-corpus audit. Decoupled from archived v1.1 manifests while preserving byte-for-byte equivalence on outcome_inventory.csv, per_invocation_ledger.csv, and source_recordings.sha256.",
+  "counts": {
+    "references": 6,
+    "curated_dev_probe": 3,
+    "curated_eval": 32
+  },
+  "sha256": {
+    "data/v1_2/references.json": "2dd9b39c12359c721f5942df29b0858bef6de971da38a138e3363b289ea72cf1",
+    "data/v1_2/curated_invocations.jsonl": "207282dfce0ad2abd900bee30f4670b59393f7b501c971e9d61122a9226e1772",
+    "docs/slicing_and_matching_protocol.md": "b7de6b89d72d8c1ac0a1d5fda4b92712afb7cac9676184105107e3d86251b86c",
+    "src/slice_and_diagnose.py": "f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220"
+  }
+}

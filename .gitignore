@@ -1,0 +1,11 @@
+# Raw third-party Zenodo 14885823 archive (>100 MB) and extracted corpus
+data/raw/Artifacts.7z
+data/raw/extracted/
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+tmp/

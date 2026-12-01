@@ -1,0 +1,237 @@
+{
+  "evaluation": "retrospective_v1_2",
+  "recordings_scanned": 66,
+  "participants_scored": 20,
+  "marked_outcomes": {
+    "included": 88,
+    "reference": 6,
+    "same_signature_retry": 86,
+    "success": 83,
+    "dev_probe": 3,
+    "variant_or_unresolved_boundary": 59
+  },
+  "reference_selection": [
+    {
+      "ref_id": "REF_CENTOS_I1",
+      "participant": "I1",
+      "os": "centos",
+      "start": 6682,
+      "end": 6784,
+      "version_line": 6687,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I1/java/centos/script/pj2-1002.out",
+      "success_line": 6738,
+      "template_count": 5
+    },
+    {
+      "ref_id": "REF_OPENSUSE_I6",
+      "participant": "I6",
+      "os": "opensuse",
+      "start": 481,
+      "end": 602,
+      "version_line": 461,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I6/java/opensuse/script/pj2-1001.out",
+      "success_line": 555,
+      "template_count": 5
+    },
+    {
+      "ref_id": "REF_UBUNTU_I1",
+      "participant": "I1",
+      "os": "ubuntu",
+      "start": 1939,
+      "end": 2059,
+      "version_line": 1944,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I1/java/ubuntu/script/pj2-1003.out",
+      "success_line": 2028,
+      "template_count": 2
+    },
+    {
+      "ref_id": "REF_CENTOS_I10",
+      "participant": "I10",
+      "os": "centos",
+      "start": 6433,
+      "end": 6536,
+      "version_line": 6438,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I10/java/centos/script/pj2-1002.out",
+      "success_line": 6490,
+      "template_count": 5
+    },
+    {
+      "ref_id": "REF_OPENSUSE_I10",
+      "participant": "I10",
+      "os": "opensuse",
+      "start": 681,
+      "end": 789,
+      "version_line": 685,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I10/java/opensuse/script/pj2-1001.out",
+      "success_line": 745,
+      "template_count": 5
+    },
+    {
+      "ref_id": "REF_UBUNTU_I11",
+      "participant": "I11",
+      "os": "ubuntu",
+      "start": 1931,
+      "end": 2054,
+      "version_line": 1936,
+      "gradle_version": "7.5.1",
+      "rel_path": "2023-Intervention/Log file and Recording-2023/I11/java/ubuntu/script/pj2-1003.out",
+      "success_line": 2021,
+      "template_count": 2
+    }
+  ],
+  "v1_2_freeze_sha256": {
+    "data/v1_2/references.json": "2dd9b39c12359c721f5942df29b0858bef6de971da38a138e3363b289ea72cf1",
+    "data/v1_2/curated_invocations.jsonl": "207282dfce0ad2abd900bee30f4670b59393f7b501c971e9d61122a9226e1772",
+    "docs/slicing_and_matching_protocol.md": "b7de6b89d72d8c1ac0a1d5fda4b92712afb7cac9676184105107e3d86251b86c",
+    "src/slice_and_diagnose.py": "f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220"
+  },
+  "core_sha256": "f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220",
+  "all_reviewed": {
+    "n": 88,
+    "hits": {
+      "m0": 59,
+      "m1": 74,
+      "before_status": 75,
+      "exact_ref": 74
+    },
+    "m1_improved": 15,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 84,
+      "none_captured": 3,
+      "partial_captured": 1
+    },
+    "step2": {
+      "none_dropped": 85,
+      "n_a": 3
+    },
+    "by_gradle_match": {
+      "not_applicable": 57,
+      "same": 14,
+      "unconfirmed": 16,
+      "different": 1
+    }
+  },
+  "original_case_lineage": {
+    "n": 30,
+    "hits": {
+      "m0": 3,
+      "m1": 18,
+      "before_status": 19,
+      "exact_ref": 18
+    },
+    "m1_improved": 15,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 28,
+      "partial_captured": 1,
+      "none_captured": 1
+    },
+    "step2": {
+      "none_dropped": 29,
+      "n_a": 1
+    },
+    "by_gradle_match": {
+      "same": 13,
+      "unconfirmed": 14,
+      "different": 1,
+      "not_applicable": 2
+    }
+  },
+  "wrapper_startup": {
+    "n": 57,
+    "hits": {
+      "m0": 57,
+      "m1": 57,
+      "before_status": 57,
+      "exact_ref": 57
+    },
+    "m1_improved": 0,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 57
+    },
+    "step2": {
+      "none_dropped": 57
+    },
+    "by_gradle_match": {
+      "not_applicable": 57
+    }
+  },
+  "gradle_process": {
+    "n": 31,
+    "hits": {
+      "m0": 2,
+      "m1": 17,
+      "before_status": 18,
+      "exact_ref": 17
+    },
+    "m1_improved": 15,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 27,
+      "none_captured": 3,
+      "partial_captured": 1
+    },
+    "step2": {
+      "none_dropped": 28,
+      "n_a": 3
+    },
+    "by_gradle_match": {
+      "same": 14,
+      "unconfirmed": 16,
+      "different": 1
+    }
+  },
+  "gradle_process_excluding_known_version_mismatch": {
+    "n": 30,
+    "hits": {
+      "m0": 2,
+      "m1": 17,
+      "before_status": 18,
+      "exact_ref": 17
+    },
+    "m1_improved": 15,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 27,
+      "none_captured": 2,
+      "partial_captured": 1
+    },
+    "step2": {
+      "none_dropped": 28,
+      "n_a": 2
+    },
+    "by_gradle_match": {
+      "same": 14,
+      "unconfirmed": 16
+    }
+  },
+  "gradle_process_confirmed_same_version": {
+    "n": 14,
+    "hits": {
+      "m0": 2,
+      "m1": 12,
+      "before_status": 13,
+      "exact_ref": 12
+    },
+    "m1_improved": 10,
+    "m1_regressed": 0,
+    "step1": {
+      "all_captured": 14
+    },
+    "step2": {
+      "none_dropped": 14
+    },
+    "by_gradle_match": {
+      "same": 14
+    }
+  },
+  "filtered_non_evidence": 86,
+  "filtered_after_build_failed": 86
+}

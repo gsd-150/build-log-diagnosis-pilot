@@ -1,0 +1,48 @@
+{
+  "schema": "p1_v1_2_self_contained_reproduction_v1",
+  "date": "2026-12-02",
+  "unit_tests": {
+    "passed": 13,
+    "failed": 0,
+    "runner": "uv run --with pytest python -m pytest -v"
+  },
+  "v1_2_freeze_lock_sha256": {
+    "data/v1_2/references.json": "2dd9b39c12359c721f5942df29b0858bef6de971da38a138e3363b289ea72cf1",
+    "data/v1_2/curated_invocations.jsonl": "207282dfce0ad2abd900bee30f4670b59393f7b501c971e9d61122a9226e1772",
+    "docs/slicing_and_matching_protocol.md": "b7de6b89d72d8c1ac0a1d5fda4b92712afb7cac9676184105107e3d86251b86c",
+    "src/slice_and_diagnose.py": "f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220"
+  },
+  "source_recordings_checked_against_archive": 66,
+  "clean_output_replay_sha256": {
+    "outcome_inventory.csv": "16add9988b0ec777dcb1850b51f218aba620698d6af324e6baa9a6689c9814ea",
+    "per_invocation_ledger.csv": "3d8bcab0a3e3981ab0dec1cbbfeb1e93279d79b0b380c48949802c97955ab1ed",
+    "source_recordings.sha256": "8a7453ca34234386880fc933365c038ddbbe4130f46029fc0ef3ce8ae3318b81",
+    "summary_matrix.json": "a017d9c64f710937f4eb13cd1ebfe3ca0e8fa646cf068095ba3f009eb88d930b"
+  },
+  "pre_migration_v1_2_byte_for_byte_equivalence": {
+    "outcome_inventory.csv": true,
+    "per_invocation_ledger.csv": true,
+    "source_recordings.sha256": true
+  },
+  "archived_v1_1_integrity_verified": true,
+  "neighbor_replay_comparison": {
+    "files_checked_by_project": {
+      "academic_kg_prototype": 3871,
+      "avd_log_analyzer": 9308,
+      "python_recovery_pilot": 1074,
+      "tcad_calibration_benchmark": 77
+    },
+    "inaccessible_paths": 0,
+    "generated_directories_excluded": [
+      ".git",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".venv",
+      "__pycache__",
+      "node_modules"
+    ],
+    "modified_readable_paths": 0,
+    "before_metadata_snapshot_sha256": "539bfb55f92cd0f1fcadd1d01b328c558c34af0b138ab4a3dd0b984d9fd53f95",
+    "after_metadata_snapshot_sha256": "539bfb55f92cd0f1fcadd1d01b328c558c34af0b138ab4a3dd0b984d9fd53f95"
+  }
+}

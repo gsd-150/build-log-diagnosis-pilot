@@ -1,0 +1,56 @@
+[
+  {
+    "ref_id": "REF_CENTOS_I1",
+    "role": "primary",
+    "participant": "I1",
+    "os": "centos",
+    "start": 6682,
+    "end": 6784,
+    "version_line": 6687
+  },
+  {
+    "ref_id": "REF_OPENSUSE_I6",
+    "role": "primary",
+    "participant": "I6",
+    "os": "opensuse",
+    "start": 481,
+    "end": 602,
+    "version_line": 461
+  },
+  {
+    "ref_id": "REF_UBUNTU_I1",
+    "role": "primary",
+    "participant": "I1",
+    "os": "ubuntu",
+    "start": 1939,
+    "end": 2059,
+    "version_line": 1944
+  },
+  {
+    "ref_id": "REF_CENTOS_I10",
+    "role": "fallback",
+    "participant": "I10",
+    "os": "centos",
+    "start": 6433,
+    "end": 6536,
+    "version_line": 6438
+  },
+  {
+    "ref_id": "REF_OPENSUSE_I10",
+    "role": "fallback",
+    "participant": "I10",
+    "os": "opensuse",
+    "start": 681,
+    "end": 789,
+    "version_line": 685
+  },
+  {
+    "ref_id": "REF_UBUNTU_I11",
+    "role": "fallback",
+    "participant": "I11",
+    "os": "ubuntu",
+    "start": 1931,
+    "end": 2054,
+    "version_line": 1936
+  }
+]

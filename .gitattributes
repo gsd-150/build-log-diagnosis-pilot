@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Preserve exact bytes for SHA-256 locked inputs, protocol, core module, and frozen outputs across OSes
+data/v1_2/* -text
+data/raw/raw_manifest.sha256 -text
+src/slice_and_diagnose.py -text
+docs/slicing_and_matching_protocol.md -text
+results/*.csv -text
+results/*.json -text
+results/*.sha256 -text
