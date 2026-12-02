@@ -16,12 +16,15 @@ A line counts as a hit if it identifies the failing task or gives more specific 
 | Gradle process, excluding known cross-version `EVAL-30` | 30 | 2/30 | 17/30 | 17/30 | **18/30** | `27 / 1 / 2` | `0/28` |
 | Gradle process, confirmed same Gradle `7.5.1` in slice | 14 | 2/14 | 12/14 | 12/14 | **13/14** | `14 / 0 / 0` | `0/14` |
 
-### Key Empirical Findings
+### Where the choice of line mattered
 
-- **Post-`BUILD FAILED` noise dominance**: All **86** non-evidence lines filtered by `M1` occur **after `BUILD FAILED`** (`86/86`), and exact-text reference matching (`exact_ref`) yields identical `74/88` (`17/31`) hits.
-- **Simple structural truncation beats static reference templates on this corpus**: `before_status` reaches **`75/88` (`18/31` on Gradle)**—outperforming `M1` by `+1` on `EVAL-16`, where the openSUSE clean reference logs a `git` startup failure (`error=2`) while `EVAL-16` logs `git` `exit value 128`, causing template mismatch; truncating before `BUILD FAILED` cleanly recovers `L158` (`tools.jar` missing).
-- **Decoupled extractor misses vs. zero reference false drops**: Under independent evidence review, Step 1 exposes **`1` partial capture** (`EVAL-26`, missing `L4053` TestKit exception class) and **`3` complete misses** (`EVAL-30`, missing `L15168` `SingleFileReport.setDestination` method signature; plus two `I12/opensuse` Gradle plugin configuration errors). Among the 85 invocations with at least one captured evidence line, Step 2 reference false drops are **`0/85`**.
-- **Remaining ceiling (`13/31` misses under `before_status`)**: **10** generic trailing summary shells (`6` JUnit `> There were failing tests.` + `4` Kotlin `> Compilation error.`) plus the **3** extractor misses above (`M1` adds `EVAL-16`'s openSUSE `git` template mismatch).
+All 86 lines removed as noise by the reference filter came after `BUILD FAILED`. Matching the successful log word for word gave the same hit counts as matching normalized templates: 74 of 88 overall and 17 of 31 inside Gradle.
+
+One build accounts for the extra hit in `before_status`. In `EVAL-16`, the successful openSUSE log said `git` could not start (`error=2`). The failing build ended with a different message (`exit value 128`), so the reference filter kept it. Reading back from `BUILD FAILED` led to line 158, where the log reported a missing `tools.jar`.
+
+Sometimes the decisive line never reached the filter. The extractor missed the TestKit exception class on line 4053 of `EVAL-26`, although it did find other evidence there. It missed all the evidence in three builds: the missing `SingleFileReport.setDestination` method on line 15168 of `EVAL-30`, and two plugin configuration failures in `I12/opensuse`. In the 85 builds where the extractor found evidence, the reference filter kept every annotated evidence line it received.
+
+Of the 13 Gradle failures missed by `before_status`, three were those extraction misses. In the other ten, the selected line was a generic summary: six JUnit messages saying `There were failing tests.` and four Kotlin messages saying `Compilation error.`
 
 ---
 
@@ -56,13 +59,13 @@ build-log-diagnosis-pilot/
     └── audit_notes.md                    # Full boundary review & freeze verification notes (ZH)
 ```
 
-> **Note on frozen protocol**: `docs/slicing_and_matching_protocol.md` is kept byte-for-byte intact to satisfy the SHA-256 lock in [data/v1_2/freeze_receipt.json](data/v1_2/freeze_receipt.json); its original references to `../data/reference_manifest.csv` and `../data/invocation_manifest.csv` reflect the initial v1.1 layout, whereas this self-contained v1.2 release reads exclusively from `data/v1_2/`.
+> The original protocol still names `../data/reference_manifest.csv` and `../data/invocation_manifest.csv`, the paths used in v1.1. To replay v1.2, use the inputs in `data/v1_2/`. The replay script checks the original protocol against its recorded SHA-256 hash. [Freeze receipt](data/v1_2/freeze_receipt.json)
 
 ---
 
 ## Quick Verification (No Raw Dataset Download Required)
 
-The unit test suite verifies all protocol boundaries (ANSI/`\r`/`\b` cleaning preserving exact 1-based `bytes.splitlines()` line numbers, narrow masking vs. Drain-style numeric wildcards, `no_candidates_in_fail` vs. `empty_after_filter`, decoupled Step 1/Step 2 scoring, terminal shell-edit parsing, and `v1.2` SHA-256 lock tamper detection) completely offline:
+The tests run offline. They check that cleaning ANSI codes, carriage returns and backspaces preserves original line numbers, and that masking keeps diagnostic numbers such as JDK versions. They also cover shell edits, the difference between missing candidates and filtered candidates, the two scoring steps, and changes to files covered by the v1.2 checksums.
 
 ```bash
 python -m pytest -v
@@ -76,7 +79,7 @@ Expected result: **`13 passed`**.
 
 ## Full Offline Corpus Replay (`Artifacts.7z`)
 
-Because the upstream third-party dataset (`Artifacts.7z`, 123.5 MB) exceeds GitHub's 100 MB file limit, raw recordings are excluded from this repository and fetched directly from Zenodo:
+To replay the study on the original terminal recordings, download the 123.5 MB archive from Zenodo.
 
 1. Download `Artifacts.7z` from [Zenodo record `14885823`](https://zenodo.org/records/14885823) and place it at `data/raw/Artifacts.7z`.
 2. Verify integrity against [data/raw/raw_manifest.sha256](data/raw/raw_manifest.sha256) (MD5 `2e24d07ec6403c16154cff9a12cce2fa`, SHA-256 `5fd41eaa3c5ac897558f6007037d02c9bdab7eca136d7da29ca39053e7a0a809`).

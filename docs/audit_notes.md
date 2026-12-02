@@ -2,42 +2,49 @@
 
 2026 年 12 月 2 日更新。本次复核检查了 66 份终端录制：哪些构建失败应当计入，选中的日志行能说明什么，以及从原始录制重跑能否得到相同结果。
 
-仓库里的[实验协议](slicing_and_matching_protocol.md)记录的是 v1.1 当时确定的规则，当时计划评估 30 例。v1.2 沿用这份协议和同一套提取代码，重新检查全部录制，最终计入 88 次失败构建。协议里的清单路径沿用初版目录。要查这次实际用了哪些参照和标注，请看 [v1.2 参照记录](../data/v1_2/references.json)和[复核样本清单](../data/v1_2/curated_invocations.jsonl)。
+v1.1 计划评估 30 例，当时定下的提取规则一直沿用到 v1.2。后来按同一套规则重新检查全部录制，最终计入 88 次失败构建。原协议保留了初版的文件路径。复现本次结果时，请使用 v1.2 的参照记录和样本清单。[原始协议](slicing_and_matching_protocol.md) · [参照记录](../data/v1_2/references.json) · [样本清单](../data/v1_2/curated_invocations.jsonl)
 
-## 1. 自包含冻结锁与复现校验
+## 1. 怎样核对复跑结果
 
-- **独立 `v1.2` SHA-256 冻结锁**（[data/v1_2/freeze_receipt.json](../data/v1_2/freeze_receipt.json)）：
-  - [data/v1_2/references.json](../data/v1_2/references.json)（6 份跨参与者同 OS 干净参照）：`2dd9b39c12359c721f5942df29b0858bef6de971da38a138e3363b289ea72cf1`
-  - [data/v1_2/curated_invocations.jsonl](../data/v1_2/curated_invocations.jsonl)（`3 dev_probe` + `32` 人工/复核 `eval` 调用）：`207282dfce0ad2abd900bee30f4670b59393f7b501c971e9d61122a9226e1772`
-  - [docs/slicing_and_matching_protocol.md](slicing_and_matching_protocol.md)：`b7de6b89d72d8c1ac0a1d5fda4b92712afb7cac9676184105107e3d86251b86c`
-  - [src/slice_and_diagnose.py](../src/slice_and_diagnose.py)（405 行纯 Python 核心模块）：`f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220`
-- **主目录结果指纹**（[results/reproduction_check.json](../results/reproduction_check.json)）：
-  - [results/outcome_inventory.csv](../results/outcome_inventory.csv)：`16add9988b0ec777dcb1850b51f218aba620698d6af324e6baa9a6689c9814ea`
-  - [results/per_invocation_ledger.csv](../results/per_invocation_ledger.csv)：`3d8bcab0a3e3981ab0dec1cbbfeb1e93279d79b0b380c48949802c97955ab1ed`
-  - [results/source_recordings.sha256](../results/source_recordings.sha256)：`8a7453ca34234386880fc933365c038ddbbe4130f46029fc0ef3ce8ae3318b81`
-  - [results/summary_matrix.json](../results/summary_matrix.json)：`a017d9c64f710937f4eb13cd1ebfe3ca0e8fa646cf068095ba3f009eb88d930b`
-- **离线验证结果**：
-  - `uv run --with pytest python -m pytest -v`：**13/13 PASSED**（9 项核心协议边界单测 + 4 项 `v1.2` 终端盘点与冻结锁防篡改单测）。
-  - 从上游公开包 [Zenodo `14885823`](https://zenodo.org/records/14885823)（`Artifacts.7z`，MD5 `2e24d07ec6403c16154cff9a12cce2fa`，SHA-256 见 [raw_manifest.sha256](../data/raw/raw_manifest.sha256)）重新解出 2023 年全部 66 份录制，**66/66 逐字节一致**。
-  - 空目录独立复跑 [scripts/run_revision_eval.py](../scripts/run_revision_eval.py) 产出与 [results/](../results/summary_matrix.json) **4/4 文件逐字节一致**。
-  - 初版 `v1.1` 的 4 份 `Gate G2` 冻结原件与 2 份初版结果表单独保存在本地历史归档中，SHA-256 保持原字节完好（本公开仓库仅发布自包含 `v1.2` 主线）。
+复跑脚本先核对四份输入文件的 SHA-256。下面列出本次复核使用的版本。[校验清单](../data/v1_2/freeze_receipt.json)
 
----
+- [data/v1_2/references.json](../data/v1_2/references.json)（6 份跨参与者同 OS 干净参照）：`2dd9b39c12359c721f5942df29b0858bef6de971da38a138e3363b289ea72cf1`
+- [data/v1_2/curated_invocations.jsonl](../data/v1_2/curated_invocations.jsonl)（`3 dev_probe` + `32` 人工/复核 `eval` 调用）：`207282dfce0ad2abd900bee30f4670b59393f7b501c971e9d61122a9226e1772`
+- [docs/slicing_and_matching_protocol.md](slicing_and_matching_protocol.md)：`b7de6b89d72d8c1ac0a1d5fda4b92712afb7cac9676184105107e3d86251b86c`
+- [src/slice_and_diagnose.py](../src/slice_and_diagnose.py)（405 行纯 Python 核心模块）：`f99f4be0c82a3cc7215e3ffd11937d08c5f92719505d21a3664762ccecc31220`
 
-## 2. 语料边界与复查备注
+四份输出也有各自的 SHA-256，可用于核对重跑得到的文件。[结果校验记录](../results/reproduction_check.json)
 
-- **排除边界**：逐条核查 [results/outcome_inventory.csv](../results/outcome_inventory.csv) 全部 **59 条 `variant_or_unresolved_boundary`**，确为非默认参数/子任务命令或并发双终端交错输出（集中在 `I5`），**0 条干净单终端默认 `./gradlew build` 失败被误排**。2 名未计分参与者（`I7`、`I13`）确无失败构建。
-- **粘连边缘重试**：全语料存在 1 处因进度条粘连（`...IDLEBUILD FAILED in 15s`）未被 `\bBUILD FAILED` 扫出的调用：`I4/opensuse` L548–624（L591），经核查属 `EVAL-02`（`:javadoc`）后的同签名重试，不影响 88 例计分集及任何命中指标（仅说明 `same_signature_retry` 实为 87 而非 86）。
-- **关键修订与去重核实**：
-  - `R12-I5-opensuse-tools-jar`（L38263–38317）为 `I5` 安装 `git`（L38318）之前的首次默认 `./gradlew build` `tools.jar` 失败，替换后置重试 `EVAL-07`（L38837）并恢复 `M1` 命中（L38273）。
-  - `R12-I12-opensuse-java-platform`（L1601）与 `R12-I12-opensuse-plugin-classpath`（L1811）为 `I12` 编辑 `build.gradle` 触发的插件配置失败，被核心正则完全漏检（`Step 1 = none_captured`）。
-  - `EVAL-26` 补入 L4053（`partial_captured`）、`EVAL-30` 改锁直接缺失方法签名 L15168（`none_captured`），解除证据标签对候选规则的耦合。
-  - 核查 `I12/opensuse` 全部 4 份 `bash_history`（112 行）与录制正文，未发现 `zypper` 或 `git` 安装命令；`EVAL-16/17` 仅表述为 openSUSE 参照模板（`error=2`）与实际尾部（`exit 128`）失配。
-  - 6 份参照录制开局均出现过 `JAVA_HOME` 包装器报错（因此“零失败”仅指无 `BUILD FAILED`）；`REF_OPENSUSE_I6`（`[481, 602]`）的 `Gradle 7.5.1` 核证行 `L461` 来自 20 行前被中断的首次 wrapper 解压（中间仅配置 `JAVA_HOME`）。
+- [results/outcome_inventory.csv](../results/outcome_inventory.csv)：`16add9988b0ec777dcb1850b51f218aba620698d6af324e6baa9a6689c9814ea`
+- [results/per_invocation_ledger.csv](../results/per_invocation_ledger.csv)：`3d8bcab0a3e3981ab0dec1cbbfeb1e93279d79b0b380c48949802c97955ab1ed`
+- [results/source_recordings.sha256](../results/source_recordings.sha256)：`8a7453ca34234386880fc933365c038ddbbe4130f46029fc0ef3ce8ae3318b81`
+- [results/summary_matrix.json](../results/summary_matrix.json)：`a017d9c64f710937f4eb13cd1ebfe3ca0e8fa646cf068095ba3f009eb88d930b`
+
+运行 `uv run --with pytest python -m pytest -v` 时，13 项测试全部通过。其中 9 项检查日志提取规则的边界，另外 4 项检查终端记录的统计和 v1.2 的文件校验。
+
+从 `Artifacts.7z` 重新解出的 66 份 2023 年录制，与原始记录逐字节一致。压缩包的 MD5 为 `2e24d07ec6403c16154cff9a12cce2fa`。在空目录中运行复核脚本，得到的四份输出也与仓库里的结果逐字节一致。[原始录制](https://zenodo.org/records/14885823) · [压缩包 SHA-256](../data/raw/raw_manifest.sha256) · [复跑脚本](../scripts/run_revision_eval.py) · [汇总结果](../results/summary_matrix.json)
+
+v1.1 在 `Gate G2` 阶段保存的 4 份原件和 2 份初版结果表另存于本地历史归档，保留了当时的 SHA-256。
 
 ---
 
-## 3. `v1.2` 分维汇总矩阵与口径边界
+## 2. 哪些构建计入了这次复核
+
+逐条复查 59 条标为 `variant_or_unresolved_boundary` 的记录后，排除原因有两类：命令用了非默认参数或指定了子任务，或者两个终端的输出交错，无法可靠区分。后一种情况主要出现在 `I5`。这 59 条中没有误排可单独辨认的默认 `./gradlew build` 失败。`I7` 和 `I13` 的录制里也没有失败构建。[纳入与排除记录](../results/outcome_inventory.csv)
+
+有一次重试容易漏数。`I4/opensuse` 的第 591 行把进度条和状态连写成 `...IDLEBUILD FAILED in 15s`，正则 `\bBUILD FAILED` 没有匹配到。读回第 548–624 行可以看到，这是 `EVAL-02` 的 `:javadoc` 故障再次出现。同类重试应计 87 次，原记录为 86 次。此次重试不改变 88 个计分样本或各方法的命中数。
+
+以下几处判断可以对着原始行号复查。
+
+- `I5` 首次运行默认命令并遇到 `tools.jar` 缺失，是在安装 `git`（L38318）之前。这次复核取 L38263–38317 的 `R12-I5-opensuse-tools-jar`，替换了后来重试的 `EVAL-07`（L38837）。参照过滤选中了 L38273。
+- `I12` 改过 `build.gradle` 后出现了两次插件配置失败，分别在 L1601（`R12-I12-opensuse-java-platform`）和 L1811（`R12-I12-opensuse-plugin-classpath`）。提取规则两次都漏掉了证据行。
+- 对照原始录制重新标注后，`EVAL-26` 补入 L4053，属于部分漏检。`EVAL-30` 的 L15168 直接给出了缺失的方法签名，提取规则漏掉了这一行。
+- `I12/opensuse` 的四份 `bash_history` 共 112 行。命令历史和录制正文里都没找到用 `zypper` 或其他命令安装 `git` 的记录。对 `EVAL-16/17`，能从日志确认的是两条消息不同：参照里是 `error=2`，失败构建末尾是 `exit 128`。
+- 六份参照录制开头都出现过 `JAVA_HOME` 启动错误。判定参照构建成功，看的是该段日志中没有 `BUILD FAILED`。`REF_OPENSUSE_I6` 的参照片段为 L481–602，版本号 `Gradle 7.5.1` 出现在 L461，属于早先中断的首次 wrapper 解压。两段之间只配置了 `JAVA_HOME`。
+
+---
+
+## 3. 各类失败构建的命中次数
 
 | 计分范围 | 样本数 `N` | 末条候选 `M0` | 参照消噪 `M1` | 原样文本参照 `exact_ref` | `BUILD FAILED` 前末条 `before_status` | Step 1（完整/部分/漏检） | Step 2 参照误删 |
 |---|---:|---:|---:|---:|---:|---|---:|
