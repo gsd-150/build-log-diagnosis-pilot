@@ -1,19 +1,10 @@
-# Build Log Diagnosis Pilot (`Spring Boot 2.6.12 / Gradle`)
+# Finding the Failure in a Gradle Build Log
 
-Offline empirical evaluation of single-build failure cue selection, narrow log masking, cross-participant same-OS clean-reference denoising, and two-step evidence accounting on real terminal build recordings from Zenodo `14885823` (`arXiv:2502.15912`).
+When a Gradle build fails, the terminal can keep printing errors after `BUILD FAILED`. If you start with the last error in the log, how often does it point you to the failure? This project uses 66 terminal recordings of people building Spring Boot 2.6.12 to test a few ways of choosing which line to read first.
 
-Given all **66** 2023 Spring Boot 2.6.12 default `./gradlew build` terminal recordings (**20** scored participants, **`N = 88`** scored failed invocations = **57** Java wrapper startup failures + **31** Gradle-process failures, with `3` `dev_probe` cases held out for rule design), this benchmark compares:
+Across 88 failed build attempts, taking the last candidate line picked up evidence of the failure 59 times. Filtering out lines that also appeared in another participant’s successful build on the same operating system raised that to 74. Looking for the last candidate before `BUILD FAILED` found evidence in 75 cases. When the marker was absent, that rule used the last candidate in the log.
 
-1. **`M0` (Unfiltered Last Candidate)**: selecting the last extracted error candidate in the build slice.
-2. **`M1` (Narrow-Masked Reference Denoising)**: filtering candidates matching normalized templates from a cross-participant, same-OS clean full-build reference (`233/233 executed`, zero `BUILD FAILED`, Gradle `7.5.1`) while preserving diagnostic tokens (JDK versions, command names, task names, exit codes).
-3. **`exact_ref` (Exact-Text Reference Filter)**: post-hoc ablation matching unmasked candidate lines against the same reference.
-4. **`before_status` (Pre-`BUILD FAILED` Truncation)**: post-hoc structural baseline selecting the last candidate strictly before `BUILD FAILED` (or the last candidate when no `BUILD FAILED` marker exists).
-
-Every invocation is audited under an orthogonal two-step framework separating **Step 1 (candidate extraction coverage)** from **Step 2 (reference false-drop rate among captured evidence)**.
-
-> **Scope & methodology note**: This repository contains the self-contained **`v1.2` retrospective full-corpus audit** over all 66 recordings while holding the 405-line core module (`src/slice_and_diagnose.py`) and cleaning/masking protocol (`docs/slicing_and_matching_protocol.md`) byte-for-byte frozen under SHA-256. Metrics measure **evidence-line hit** (including verified task-level failure shells when `--info` is absent), not universal deep root-cause localization; reference pairing controls OS, release source, command, and cross-participant execution (`233/233 executed`), and does **not** control JDK version.
-
----
+A line counts as a hit if it identifies the failing task or gives more specific evidence, such as a missing file. The audit records where the extractor missed relevant lines and where a filter discarded one. The results below also separate Java wrapper startup failures from failures inside Gradle.
 
 ## Core Results (`v1.2` Retrospective Full-Corpus Audit)
 
