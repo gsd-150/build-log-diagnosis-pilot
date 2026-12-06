@@ -1,6 +1,6 @@
 # Open-Source Build-Log Diagnosis and Evidence Accounting
 
-**Study Period:** Nov 2026 – Dec 2026 (initial protocol and 30-case blind evaluation in Nov 2026; `v1.2` full-corpus retrospective audit and self-contained SHA-256 freeze finalized Dec 2026)
+**Study Period:** Nov 2026 – Dec 2026 (study design in Nov 2026; 30-case blind freeze and `v1.2` full-corpus audit finalized Dec 2026)
 
 Failed Gradle builds frequently emit trailing build-scan tips, stack-trace boilerplate, and follow-on environment errors after `BUILD FAILED`, obscuring diagnostic lines when inspection starts from the end of the log. This study evaluates deterministic log-cleaning, narrow-masking, and clean-reference filtering rules on all 66 public 2023 Spring Boot 2.6.12 terminal recordings released by Huang et al. (CSEE&T 2025; `arXiv:2502.15912`; [Zenodo `14885823`](https://zenodo.org/records/14885823)).
 
